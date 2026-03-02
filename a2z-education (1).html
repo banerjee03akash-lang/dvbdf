@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A2Z Solution Education Centre</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #12c48b;
+  --green-dark: #0da878;
+  --amber: #ffb703;
+  --dark: #0d1117;
+  --dark2: #161b22;
+  --text: #1a1a2e;
+  --muted: #6b7280;
+  --light: #f8fafb;
+  --white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--light);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(13,17,23,0.95);
+  backdrop-filter: blur(12px);
+  padding: 16px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  color: var(--white);
+  letter-spacing: -0.3px;
+}
+
+.nav-logo span { color: var(--green); }
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--green); }
+
+.nav-cta {
+  background: var(--green);
+  color: var(--white) !important;
+  padding: 9px 22px;
+  border-radius: 50px;
+  font-weight: 600 !important;
+  transition: background 0.2s !important;
+}
+
+.nav-cta:hover { background: var(--green-dark) !important; color: var(--white) !important; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  background: var(--dark);
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 120px 60px 80px;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 50%, rgba(18,196,139,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(255,183,3,0.08) 0%, transparent 60%);
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-content {
+  max-width: 1100px;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  width: 100%;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(18,196,139,0.1);
+  border: 1px solid rgba(18,196,139,0.3);
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 16px;
+  border-radius: 50px;
+  margin-bottom: 24px;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.3); }
+}
+
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(38px, 5vw, 58px);
+  color: var(--white);
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin-bottom: 20px;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--green);
+}
+
+.hero p {
+  color: rgba(255,255,255,0.6);
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 36px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: var(--white);
+  padding: 14px 28px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary:hover {
+  background: var(--green-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(18,196,139,0.3);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--white);
+  padding: 14px 28px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.stat-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 28px;
+  transition: border-color 0.3s;
+}
+
+.stat-card:hover { border-color: rgba(18,196,139,0.4); }
+
+.stat-number {
+  font-family: 'DM Serif Display', serif;
+  font-size: 42px;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.stat-number span { color: var(--green); }
+
+.stat-label {
+  color: rgba(255,255,255,0.5);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ── SECTION BASE ── */
+.section {
+  padding: 90px 40px;
+}
+
+.section-inner {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.section-tag {
+  display: inline-block;
+  background: rgba(18,196,139,0.1);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 50px;
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(28px, 4vw, 42px);
+  color: var(--text);
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  margin-bottom: 16px;
+}
+
+.section-sub {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 560px;
+}
+
+/* ── SERVICES ── */
+.services-bg {
+  background: var(--white);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  margin-top: 50px;
+}
+
+.service-card {
+  background: var(--light);
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 32px 28px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--green), var(--amber));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+
+.service-card:hover {
+  border-color: var(--green);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+.service-card:hover::before { transform: scaleX(1); }
+
+.service-icon {
+  width: 50px; height: 50px;
+  background: linear-gradient(135deg, rgba(18,196,139,0.15), rgba(255,183,3,0.1));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 18px;
+}
+
+.service-card h4 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.service-card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ── WHY CHOOSE US ── */
+.why-bg { background: var(--dark); }
+.why-bg .section-title { color: var(--white); }
+
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  margin-top: 50px;
+}
+
+.why-features {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.feature-item {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.feature-icon {
+  width: 44px; height: 44px;
+  background: rgba(18,196,139,0.1);
+  border: 1px solid rgba(18,196,139,0.3);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.feature-text h5 {
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.feature-text p {
+  color: rgba(255,255,255,0.5);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.why-visual {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 40px;
+  text-align: center;
+}
+
+.big-number {
+  font-family: 'DM Serif Display', serif;
+  font-size: 80px;
+  color: var(--green);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.why-visual p {
+  color: rgba(255,255,255,0.5);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.why-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+  justify-content: center;
+}
+
+.tag {
+  background: rgba(18,196,139,0.1);
+  border: 1px solid rgba(18,196,139,0.2);
+  color: var(--green);
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 50px;
+}
+
+/* ── TEACHERS ── */
+.teachers-bg { background: var(--white); }
+
+.teachers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+  margin-top: 50px;
+}
+
+.teacher-card {
+  background: var(--light);
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  padding: 36px 28px;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.teacher-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.08);
+  border-color: var(--green);
+}
+
+.teacher-avatar {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--green), var(--amber));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px;
+  color: white;
+  margin: 0 auto 18px;
+  font-style: italic;
+}
+
+.teacher-card h4 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.teacher-subject {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.teacher-card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.teacher-exp {
+  display: inline-block;
+  background: rgba(255,183,3,0.1);
+  color: #b45309;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 50px;
+  margin-top: 14px;
+}
+
+/* ── TESTIMONIALS ── */
+.testimonials-bg { background: var(--light); }
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 50px;
+}
+
+.testimonial-card {
+  background: var(--white);
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 32px;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.testimonial-card:hover {
+  box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+  border-color: var(--green);
+}
+
+.quote-mark {
+  font-family: 'DM Serif Display', serif;
+  font-size: 60px;
+  color: var(--green);
+  line-height: 0.8;
+  margin-bottom: 16px;
+  display: block;
+  opacity: 0.4;
+}
+
+.testimonial-card p {
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.author-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--green), var(--amber));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.author-name {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.author-detail {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.stars {
+  color: var(--amber);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+/* ── HIGHLIGHT BANNER ── */
+.banner {
+  background: linear-gradient(135deg, var(--green), #0da878);
+  padding: 60px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 50% 80% at 80% 50%, rgba(255,255,255,0.08) 0%, transparent 60%);
+}
+
+.banner-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.banner h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(24px, 4vw, 38px);
+  color: var(--white);
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.banner p {
+  color: rgba(255,255,255,0.8);
+  font-size: 17px;
+  margin-bottom: 28px;
+}
+
+.btn-white {
+  background: var(--white);
+  color: var(--green);
+  padding: 14px 32px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  display: inline-block;
+  transition: all 0.3s;
+}
+
+.btn-white:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* ── CONTACT ── */
+.contact-bg { background: var(--dark); }
+.contact-bg .section-title { color: var(--white); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-top: 50px;
+  align-items: start;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contact-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.contact-icon {
+  width: 48px; height: 48px;
+  background: rgba(18,196,139,0.1);
+  border: 1px solid rgba(18,196,139,0.3);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.contact-item h5 {
+  color: rgba(255,255,255,0.5);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.contact-item p {
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #25D366;
+  color: white;
+  padding: 16px 28px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+  margin-top: 12px;
+  transition: all 0.3s;
+}
+
+.wa-btn:hover {
+  background: #1ebe5d;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(37,211,102,0.3);
+}
+
+.map-placeholder {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 48px;
+  text-align: center;
+}
+
+.map-placeholder .location-pin { font-size: 48px; margin-bottom: 16px; }
+
+.map-placeholder h4 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.map-placeholder p { color: rgba(255,255,255,0.5); font-size: 14px; line-height: 1.6; }
+
+.map-link {
+  display: inline-block;
+  margin-top: 20px;
+  background: var(--green);
+  color: white;
+  padding: 10px 22px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.map-link:hover { background: var(--green-dark); }
+
+/* ── FOOTER ── */
+footer {
+  background: #080b10;
+  padding: 28px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 16px;
+  color: rgba(255,255,255,0.7);
+}
+
+.footer-logo span { color: var(--green); }
+
+footer p {
+  color: rgba(255,255,255,0.3);
+  font-size: 13px;
+}
+
+/* ── HAMBURGER ── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+  z-index: 200;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: white;
+  border-radius: 2px;
+  transition: all 0.3s;
+  transform-origin: center;
+}
+
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile nav drawer */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(13,17,23,0.98);
+  z-index: 150;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.mobile-menu.open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mobile-menu a {
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  font-size: 22px;
+  font-family: 'DM Serif Display', serif;
+  transition: color 0.2s;
+}
+
+.mobile-menu a:hover { color: var(--green); }
+
+.mobile-menu .mob-cta {
+  background: var(--green);
+  color: white;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .why-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  /* Nav */
+  nav { padding: 14px 20px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+
+  /* Hero */
+  .hero { padding: 90px 20px 60px; }
+  .hero-content { grid-template-columns: 1fr; gap: 36px; }
+  .hero h1 { font-size: 32px; }
+  .hero p { font-size: 15px; }
+  .hero-actions { flex-direction: column; }
+  .btn-primary, .btn-secondary { text-align: center; justify-content: center; width: 100%; }
+  .hero-stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat-card { padding: 20px 14px; }
+  .stat-number { font-size: 32px; }
+
+  /* Sections */
+  .section { padding: 56px 20px; }
+  .section-title { font-size: 26px; }
+
+  /* Services */
+  .services-grid { grid-template-columns: 1fr; gap: 16px; }
+
+  /* Why */
+  .why-grid { grid-template-columns: 1fr; gap: 36px; }
+  .big-number { font-size: 60px; }
+
+  /* Teachers */
+  .teachers-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .teacher-card { padding: 24px 16px; }
+  .teacher-avatar { width: 60px; height: 60px; font-size: 22px; }
+
+  /* Testimonials */
+  .testimonials-grid { grid-template-columns: 1fr; }
+
+  /* Banner */
+  .banner { padding: 48px 20px; }
+  .btn-white { width: 100%; text-align: center; }
+
+  /* Contact */
+  .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+  .wa-btn { width: 100%; justify-content: center; }
+  .map-placeholder { padding: 32px 20px; }
+
+  /* Footer */
+  footer { flex-direction: column; text-align: center; padding: 24px 20px; }
+}
+
+@media (max-width: 480px) {
+  .hero h1 { font-size: 26px; }
+  .hero-stats { grid-template-columns: 1fr 1fr; }
+  .stat-number { font-size: 28px; }
+  .teachers-grid { grid-template-columns: 1fr; }
+  .hero-badge { font-size: 11px; }
+  .section-title { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE MENU DRAWER -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMenu()">Services</a>
+  <a href="#why" onclick="closeMenu()">Why Us</a>
+  <a href="#teachers" onclick="closeMenu()">Teachers</a>
+  <a href="#reviews" onclick="closeMenu()">Reviews</a>
+  <a href="#contact" class="mob-cta" onclick="closeMenu()">Contact Us</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">A2Z <span>Solution</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#teachers">Teachers</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-badge">Enrollments Open 2026</div>
+      <h1>Your <em>Complete</em> Educational Partner in Kolkata</h1>
+      <p>From school tutoring to competitive exam coaching — we provide expert guidance at every stage of your academic journey.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/918272978170" class="btn-primary" target="_blank">
+          💬 Chat on WhatsApp
+        </a>
+        <a href="#services" class="btn-secondary">Explore Services</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-number">500<span>+</span></div>
+        <div class="stat-label">Students Mentored</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">10<span>+</span></div>
+        <div class="stat-label">Expert Teachers</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">8<span>+</span></div>
+        <div class="stat-label">Years of Excellence</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">98<span>%</span></div>
+        <div class="stat-label">Success Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services-bg" id="services">
+  <div class="section-inner">
+    <div class="section-tag">What We Offer</div>
+    <h2 class="section-title">One Centre, Every Solution</h2>
+    <p class="section-sub">Comprehensive academic support tailored for every student's unique needs and goals.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">📚</div>
+        <h4>Classes 5–12</h4>
+        <p>All subjects across all boards — CBSE, ICSE, and State Boards — with personalised attention.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎯</div>
+        <h4>Competitive Coaching</h4>
+        <p>Structured preparation for NEET, JEE, CUET, and other national-level entrance examinations.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <h4>Career Counseling</h4>
+        <p>Expert admission guidance for top colleges in India and abroad. Your future, planned right.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🧠</div>
+        <h4>Psychological Counseling</h4>
+        <p>Holistic student support — managing stress, building confidence, and fostering wellbeing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section why-bg" id="why">
+  <div class="section-inner">
+    <div class="section-tag" style="background:rgba(18,196,139,0.1);">Why Choose Us</div>
+    <h2 class="section-title">We Don't Just Teach —<br>We Transform</h2>
+    <div class="why-grid">
+      <div class="why-features">
+        <div class="feature-item">
+          <div class="feature-icon">👨‍🏫</div>
+          <div class="feature-text">
+            <h5>Experienced & Verified Teachers</h5>
+            <p>Every teacher is hand-picked, subject-tested and background-verified for quality assurance.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🏠</div>
+          <div class="feature-text">
+            <h5>Home & Online Tutoring</h5>
+            <p>Learn from the comfort of your home or attend our centre — flexible modes to suit your lifestyle.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📊</div>
+          <div class="feature-text">
+            <h5>Progress Tracking & Reports</h5>
+            <p>Regular assessments and parent-friendly progress reports to keep everyone on the same page.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">💰</div>
+          <div class="feature-text">
+            <h5>Affordable Fee Structure</h5>
+            <p>Premium education need not break the bank. Transparent, fair pricing for every family.</p>
+          </div>
+        </div>
+      </div>
+      <div class="why-visual">
+        <div class="big-number">A2Z</div>
+        <p style="color:rgba(255,255,255,0.6);font-size:16px;margin-top:4px;">One Complete Solution<br>Under One Umbrella</p>
+        <div class="why-tags">
+          <span class="tag">All Boards</span>
+          <span class="tag">All Subjects</span>
+          <span class="tag">NEET</span>
+          <span class="tag">JEE</span>
+          <span class="tag">CUET</span>
+          <span class="tag">Online</span>
+          <span class="tag">Home Tutor</span>
+          <span class="tag">Counseling</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHERS -->
+<section class="section teachers-bg" id="teachers">
+  <div class="section-inner">
+    <div class="section-tag">Meet the Team</div>
+    <h2 class="section-title">Our Expert Teachers</h2>
+    <p class="section-sub">Passionate educators dedicated to bringing out the best in every student.</p>
+    <div class="teachers-grid">
+      <div class="teacher-card">
+        <div class="teacher-avatar">R</div>
+        <h4>Rajesh Kumar</h4>
+        <div class="teacher-subject">Mathematics & Physics</div>
+        <p>IIT alumni with a passion for making complex concepts crystal clear for JEE & NEET aspirants.</p>
+        <span class="teacher-exp">12 Years Experience</span>
+      </div>
+      <div class="teacher-card">
+        <div class="teacher-avatar">P</div>
+        <h4>Priya Sharma</h4>
+        <div class="teacher-subject">Biology & Chemistry</div>
+        <p>Former MBBS graduate turned educator, specialising in NEET biology and organic chemistry.</p>
+        <span class="teacher-exp">9 Years Experience</span>
+      </div>
+      <div class="teacher-card">
+        <div class="teacher-avatar">A</div>
+        <h4>Arnab Dey</h4>
+        <div class="teacher-subject">English & Humanities</div>
+        <p>MA English (Gold Medalist) with expertise in board exam preparation across CBSE and ICSE.</p>
+        <span class="teacher-exp">7 Years Experience</span>
+      </div>
+      <div class="teacher-card">
+        <div class="teacher-avatar">S</div>
+        <h4>Sujata Banerjee</h4>
+        <div class="teacher-subject">Counselor & Mentor</div>
+        <p>Certified psychologist helping students overcome anxiety, build focus, and reach their full potential.</p>
+        <span class="teacher-exp">10 Years Experience</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials-bg" id="reviews">
+  <div class="section-inner">
+    <div class="section-tag">Student Reviews</div>
+    <h2 class="section-title">What Our Students Say</h2>
+    <p class="section-sub">Real results, real stories from students and parents who trusted us.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p>A2Z transformed my son's academic performance. He went from failing to scoring 89% in his boards. The teachers are genuinely invested in each child's growth.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">M</div>
+          <div>
+            <div class="author-name">Meera Chatterjee</div>
+            <div class="author-detail">Parent · Class 10 Student</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p>Cracked NEET in my first attempt! The structured coaching, regular mock tests, and personal mentoring made all the difference. Forever grateful to the A2Z team.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">S</div>
+          <div>
+            <div class="author-name">Soumya Das</div>
+            <div class="author-detail">NEET 2025 Qualifier</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p>The career counseling helped me get into my dream college abroad. They guided me through every step — from shortlisting to visa application. Truly a complete solution!</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">R</div>
+          <div>
+            <div class="author-name">Ritika Sen</div>
+            <div class="author-detail">Studying in UK · Batch of 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANNER -->
+<div class="banner">
+  <div class="banner-inner">
+    <h2>Ready to Start Your Journey?</h2>
+    <p>Join hundreds of students achieving their academic dreams with A2Z Solution Education Centre.</p>
+    <a href="https://wa.me/918272978170" class="btn-white" target="_blank">📲 Enroll Now on WhatsApp</a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="section contact-bg" id="contact">
+  <div class="section-inner">
+    <div class="section-tag" style="background:rgba(18,196,139,0.1);">Get in Touch</div>
+    <h2 class="section-title">Contact Us</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h5>Phone</h5>
+            <p>+91 82729 78170</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h5>Location</h5>
+            <p>Nagerbazar, Kolkata, West Bengal</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <h5>Hours</h5>
+            <p>Mon – Sat: 9:00 AM – 8:00 PM</p>
+          </div>
+        </div>
+        <a href="https://wa.me/918272978170" class="wa-btn" target="_blank">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Message us on WhatsApp
+        </a>
+      </div>
+      <div class="map-placeholder">
+        <div class="location-pin">🗺️</div>
+        <h4>Find Us in Nagerbazar</h4>
+        <p>We're located in the heart of Nagerbazar, Kolkata — easily accessible by metro, bus, and auto.</p>
+        <a href="https://maps.google.com/?q=Nagerbazar+Kolkata" target="_blank" class="map-link">Open in Google Maps →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">A2Z <span>Solution</span> Education Centre</div>
+  <p>© 2026 All Rights Reserved | Nagerbazar, Kolkata</p>
+</footer>
+
+<script>
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+function toggleMenu() {
+  const isOpen = mobileMenu.style.display === 'flex';
+  if (isOpen) {
+    closeMenu();
+  } else {
+    mobileMenu.style.display = 'flex';
+    requestAnimationFrame(() => mobileMenu.classList.add('open'));
+    hamburger.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function closeMenu() {
+  mobileMenu.classList.remove('open');
+  hamburger.classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(() => { mobileMenu.style.display = ''; }, 300);
+}
+</script>
+</body>
+</html>
